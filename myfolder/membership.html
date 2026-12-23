@@ -1,0 +1,1576 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <title>Choose Membership | Outliers Training Club</title>
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+
+    :root {
+      --background: #F8F3EB;
+      --black: #151410;
+      --muted: #DED9D1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--background);
+      color: var(--black);
+      font-family: "Roboto", sans-serif;
+    }
+
+    button,
+    input {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* =========================
+       PAGE LAYOUT
+    ========================== */
+
+    .page {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: 32px 22px 36px;
+
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =========================
+       NAVIGATION & PROGRESS
+    ========================== */
+
+    .navigation {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 32px;
+      margin-bottom: 24px;
+    }
+
+    .back-button {
+      position: absolute;
+      left: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      text-decoration: none;
+    }
+
+    .back-button svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .progress-bar {
+      display: flex;
+      gap: 5px;
+      width: 60%;
+    }
+
+    .progress-step {
+      height: 8px;
+      flex: 1;
+      border-radius: 999px;
+      background-color: var(--muted);
+    }
+
+    .progress-step.active {
+      background-color: var(--black);
+    }
+
+    /* =========================
+       OUTLIERS LOGO
+    ========================== */
+
+    .branding {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .outliers-icon {
+      width: 65px;
+      height: auto;
+      display: block;
+    }
+
+    /* =========================
+       PAGE TITLE
+    ========================== */
+
+    .page-title {
+      font-family: inherit;
+      font-size: clamp(19px, 5.5vw, 24px);
+      font-weight: 500;
+      letter-spacing: 0.4167em;
+      line-height: 1.5;
+      text-align: center;
+      text-transform: uppercase;
+      margin: 18px 0 26px;
+    }
+
+    /* =========================
+       MEMBERSHIP TABS
+    ========================== */
+
+    .membership-tabs {
+      display: flex;
+      gap: 7px;
+      width: 100%;
+    }
+
+    .membership-tab {
+      flex: 1;
+      min-width: 0;
+      min-height: 40px;
+      padding: 10px 5px;
+
+      border: 1.3px solid var(--black);
+      border-radius: 999px;
+
+      background-color: transparent;
+      color: var(--black);
+
+      font-size: clamp(11px, 3.2vw, 14px);
+      font-weight: 700;
+      white-space: nowrap;
+
+      transition: background-color 0.2s,
+                  color 0.2s;
+    }
+
+    .membership-tab.active {
+      background-color: var(--black);
+      color: var(--background);
+    }
+
+    /* =========================
+       CAROUSEL
+    ========================== */
+
+    .carousel {
+      position: relative;
+      width: 100%;
+      height: clamp(260px, 76vw, 340px);
+      margin-top: 24px;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+
+    .carousel-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .carousel-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+
+      width: 68%;
+      height: 94%;
+
+      border: 4px solid var(--black);
+      border-radius: 24px;
+
+      background-color: var(--background);
+      overflow: hidden;
+
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.13);
+
+      transition:
+        transform 0.35s ease,
+        opacity 0.35s ease,
+        filter 0.35s ease;
+    }
+
+    .carousel-card.center {
+      transform: translate(-50%, -50%) scale(1);
+      z-index: 3;
+      opacity: 1;
+      filter: none;
+    }
+
+    .carousel-card.left {
+      transform:
+        translate(-99%, -50%)
+        scale(0.78)
+        rotate(-4deg);
+
+      z-index: 1;
+      opacity: 0.65;
+      filter: blur(1.5px);
+    }
+
+    .carousel-card.right {
+      transform:
+        translate(-1%, -50%)
+        scale(0.78)
+        rotate(4deg);
+
+      z-index: 1;
+      opacity: 0.65;
+      filter: blur(1.5px);
+    }
+
+    .carousel-card img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    /* =========================
+       TEMPORARY PLACEHOLDERS
+    ========================== */
+
+    .placeholder {
+      width: 100%;
+      height: 100%;
+      padding: 18px;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      text-align: center;
+    }
+
+    .placeholder-icon {
+      width: 52px;
+      height: 52px;
+      margin-bottom: 18px;
+    }
+
+    .placeholder-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .placeholder-description {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #66635E;
+    }
+
+    /* =========================
+       CAROUSEL ARROWS
+    ========================== */
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+
+      width: 42px;
+      height: 42px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background-color: var(--background);
+      color: var(--black);
+
+      border: none;
+      border-radius: 50%;
+
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .carousel-arrow svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .carousel-arrow.previous {
+      left: 3px;
+    }
+
+    .carousel-arrow.next {
+      right: 3px;
+    }
+
+    /* =========================
+       CAROUSEL DOTS
+    ========================== */
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      margin: 12px 0 24px;
+    }
+
+    .carousel-dot {
+      width: 10px;
+      height: 10px;
+      padding: 0;
+
+      border: 1.3px solid var(--black);
+      border-radius: 50%;
+
+      background-color: transparent;
+    }
+
+    .carousel-dot.active {
+      background-color: var(--black);
+    }
+
+    /* =========================
+       MEMBERSHIP OPTIONS
+    ========================== */
+
+    .membership-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .membership-option {
+      position: relative;
+
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      width: 100%;
+      min-height: 76px;
+      padding: 13px 14px;
+
+      border: 1px solid #A6A19A;
+      border-radius: 22px;
+
+      background-color: transparent;
+      cursor: pointer;
+
+      transition: border-color 0.2s;
+    }
+
+    .membership-option.selected {
+      border: 1.5px solid var(--black);
+    }
+
+    .membership-option input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    /* CUSTOM RADIO BUTTON */
+
+    .radio-circle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      width: 21px;
+      height: 21px;
+      flex-shrink: 0;
+
+      border: 1.3px solid var(--black);
+      border-radius: 50%;
+    }
+
+    .membership-option.selected .radio-circle::after {
+      content: "";
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background-color: var(--black);
+    }
+
+    .membership-details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .membership-name-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .membership-name {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .best-value {
+      display: inline-block;
+      padding: 4px 7px;
+
+      background-color: var(--black);
+      color: var(--background);
+
+      border-radius: 999px;
+
+      font-size: 8px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .membership-description {
+      margin-top: 6px;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    /* =========================
+       PRICING
+    ========================== */
+
+    .membership-price {
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    .price-amount {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .price-period {
+      font-size: 14px;
+      margin-top: 2px;
+    }
+
+    /* =========================
+       START MEMBERSHIP BUTTON
+    ========================== */
+
+    .primary-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+
+      width: 100%;
+      min-height: 57px;
+      padding: 14px 16px;
+      margin-top: 24px;
+
+      background-color: var(--black);
+      color: var(--background);
+
+      border: 1px solid var(--black);
+      border-radius: 999px;
+
+      font-size: 17px;
+      font-weight: 700;
+
+      transition: opacity 0.2s;
+    }
+
+    .primary-button:hover {
+      opacity: 0.85;
+    }
+
+    .primary-button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .primary-button svg {
+      width: 23px;
+      height: 23px;
+      flex-shrink: 0;
+    }
+
+    /* =========================
+       STATUS MESSAGE
+    ========================== */
+
+    .status-message {
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+      margin: 12px 0 0;
+    }
+
+    .status-message:empty {
+      display: none;
+    }
+
+    /* =========================
+       ACCESSIBILITY
+    ========================== */
+
+    button:focus-visible,
+    a:focus-visible,
+    .membership-option:focus-within {
+      outline: 2px solid var(--black);
+      outline-offset: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+
+    /* =========================
+       SMALL SCREENS
+    ========================== */
+
+    @media (max-width: 380px) {
+
+      .page {
+        padding: 24px 18px 28px;
+      }
+
+      .membership-option {
+        padding: 12px 10px;
+        gap: 9px;
+      }
+
+      .membership-name {
+        font-size: 13px;
+      }
+
+      .price-amount {
+        font-size: 19px;
+      }
+
+      .primary-button {
+        font-size: 15px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <main class="page">
+
+    <!-- NAVIGATION & PROGRESS -->
+
+    <nav class="navigation">
+
+      <a
+        href="/myfolder/create-account.html"
+        class="back-button"
+        aria-label="Go back"
+      >
+
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M15 4l-8 8 8 8" />
+        </svg>
+
+      </a>
+
+      <div
+        class="progress-bar"
+        role="progressbar"
+        aria-label="Account setup"
+        aria-valuemin="0"
+        aria-valuemax="5"
+        aria-valuenow="2"
+      >
+
+        <div class="progress-step active"></div>
+        <div class="progress-step active"></div>
+        <div class="progress-step"></div>
+        <div class="progress-step"></div>
+        <div class="progress-step"></div>
+
+      </div>
+
+    </nav>
+
+    <!-- OUTLIERS ICON -->
+
+    <div class="branding">
+
+      <img
+        src="/myfolder/photos/outliers-icon.png"
+        alt="Outliers"
+        class="outliers-icon"
+        onerror="this.src='/myfolder/photos/outliers-logo.png'; this.onerror=null;"
+      />
+
+    </div>
+
+    <!-- PAGE TITLE -->
+
+    <h1 class="page-title">
+      Choose Your<br />
+      Membership
+    </h1>
+
+    <!-- MEMBERSHIP TABS -->
+
+    <div
+      class="membership-tabs"
+      role="group"
+      aria-label="Membership type"
+    >
+
+      <button
+        type="button"
+        class="membership-tab active"
+        data-membership="app"
+        aria-pressed="true"
+      >
+        App Only
+      </button>
+
+      <button
+        type="button"
+        class="membership-tab"
+        data-membership="accountability"
+        aria-pressed="false"
+      >
+        Accountability
+      </button>
+
+      <button
+        type="button"
+        class="membership-tab"
+        data-membership="coaching"
+        aria-pressed="false"
+      >
+        Full Coaching
+      </button>
+
+    </div>
+
+    <!-- CAROUSEL -->
+
+    <section
+      class="carousel"
+      id="carousel"
+      aria-label="Membership features"
+    >
+
+      <div
+        class="carousel-track"
+        id="carouselTrack"
+      ></div>
+
+      <!-- PREVIOUS ARROW -->
+
+      <button
+        type="button"
+        class="carousel-arrow previous"
+        id="previousSlide"
+        aria-label="Previous feature"
+      >
+
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M15 4l-8 8 8 8" />
+        </svg>
+
+      </button>
+
+      <!-- NEXT ARROW -->
+
+      <button
+        type="button"
+        class="carousel-arrow next"
+        id="nextSlide"
+        aria-label="Next feature"
+      >
+
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M9 4l8 8-8 8" />
+        </svg>
+
+      </button>
+
+    </section>
+
+    <!-- CAROUSEL DOTS -->
+
+    <div
+      class="carousel-dots"
+      id="carouselDots"
+      role="group"
+      aria-label="Choose feature"
+    ></div>
+
+    <!-- MEMBERSHIP OPTIONS -->
+
+    <div
+      class="membership-options"
+      role="group"
+      aria-label="Billing frequency"
+    >
+
+      <!-- ANNUAL MEMBERSHIP -->
+
+      <label
+        class="membership-option selected"
+        id="annualOption"
+      >
+
+        <input
+          type="radio"
+          name="billing"
+          value="annual"
+          checked
+        />
+
+        <span class="radio-circle"></span>
+
+        <div class="membership-details">
+
+          <div class="membership-name-row">
+
+            <span class="membership-name">
+              Annual Membership
+            </span>
+
+            <span
+              class="best-value"
+              id="bestValue"
+            >
+              BEST VALUE
+            </span>
+
+          </div>
+
+          <div
+            class="membership-description"
+            id="annualDescription"
+          >
+            $7.99 / month, billed at $95.88 / year
+          </div>
+
+        </div>
+
+        <div class="membership-price">
+
+          <div
+            class="price-amount"
+            id="annualPrice"
+          >
+            $7.99
+          </div>
+
+          <div class="price-period">
+            /mo
+          </div>
+
+        </div>
+
+      </label>
+
+      <!-- MONTHLY MEMBERSHIP -->
+
+      <label
+        class="membership-option"
+        id="monthlyOption"
+      >
+
+        <input
+          type="radio"
+          name="billing"
+          value="monthly"
+        />
+
+        <span class="radio-circle"></span>
+
+        <div class="membership-details">
+
+          <div class="membership-name">
+            Monthly Membership
+          </div>
+
+          <div class="membership-description">
+            Billed monthly, cancel anytime
+          </div>
+
+        </div>
+
+        <div class="membership-price">
+
+          <div
+            class="price-amount"
+            id="monthlyPrice"
+          >
+            $12.99
+          </div>
+
+          <div class="price-period">
+            /mo
+          </div>
+
+        </div>
+
+      </label>
+
+    </div>
+
+    <!-- START MEMBERSHIP -->
+
+    <button
+      type="button"
+      class="primary-button"
+      id="startMembership"
+    >
+
+      Start Your Membership
+
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M3 12h17M13 5l7 7-7 7" />
+      </svg>
+
+    </button>
+
+    <p
+      class="status-message"
+      id="statusMessage"
+      role="status"
+      aria-live="polite"
+    ></p>
+
+  </main>
+
+  <!-- SUPABASE & SHARED AUTH -->
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="/myfolder/js/auth.js?v=10"></script>
+
+  <script>
+
+    /* =========================
+       MEMBERSHIP CONFIGURATION
+    ========================== */
+
+    const memberships = {
+
+      app: {
+
+        name: "App Only",
+
+        annual: 7.99,
+        monthly: 12.99,
+
+        slides: [
+
+          {
+            title: "Your Dashboard",
+            description:
+              "Track your progress, earn XP, and complete your weekly quests.",
+            image: ""
+          },
+
+          {
+            title: "Your Training Plan",
+            description:
+              "Follow a structured training plan built around your goals.",
+            image: ""
+          },
+
+          {
+            title: "Nutrition & Progress",
+            description:
+              "Build consistent habits and track your progress over time.",
+            image: ""
+          }
+
+        ]
+
+      },
+
+      accountability: {
+
+        name: "Accountability",
+
+        annual: null,
+        monthly: null,
+
+        slides: [
+
+          {
+            title: "Everything in App Only",
+            description:
+              "Access your training plan, dashboard, and progress tracking.",
+            image: ""
+          },
+
+          {
+            title: "Coach Accountability",
+            description:
+              "Receive additional support to help you stay consistent.",
+            image: ""
+          },
+
+          {
+            title: "Progress Check-Ins",
+            description:
+              "Review your progress and stay on track with your goals.",
+            image: ""
+          }
+
+        ]
+
+      },
+
+      coaching: {
+
+        name: "Full Coaching",
+
+        annual: null,
+        monthly: null,
+
+        slides: [
+
+          {
+            title: "Personalized Coaching",
+            description:
+              "Work with a coach to build a training experience around you.",
+            image: ""
+          },
+
+          {
+            title: "Individual Programming",
+            description:
+              "Receive training adjustments based on your individual progress.",
+            image: ""
+          },
+
+          {
+            title: "Ongoing Support",
+            description:
+              "Get additional guidance throughout your training journey.",
+            image: ""
+          }
+
+        ]
+
+      }
+
+    };
+
+    /* =========================
+       PAGE STATE
+    ========================== */
+
+    let selectedMembership = "app";
+    let selectedBilling = "annual";
+    let currentSlide = 0;
+
+    /* =========================
+       ELEMENTS
+    ========================== */
+
+    const tabs =
+      document.querySelectorAll(".membership-tab");
+
+    const carousel =
+      document.getElementById("carousel");
+
+    const carouselTrack =
+      document.getElementById("carouselTrack");
+
+    const carouselDots =
+      document.getElementById("carouselDots");
+
+    const annualPrice =
+      document.getElementById("annualPrice");
+
+    const monthlyPrice =
+      document.getElementById("monthlyPrice");
+
+    const annualDescription =
+      document.getElementById("annualDescription");
+
+    const bestValue =
+      document.getElementById("bestValue");
+
+    const startMembership =
+      document.getElementById("startMembership");
+
+    const statusMessage =
+      document.getElementById("statusMessage");
+
+    /* =========================
+       RENDER CAROUSEL
+    ========================== */
+
+    function renderCarousel() {
+
+      const slides =
+        memberships[selectedMembership].slides;
+
+      carouselTrack.innerHTML = "";
+      carouselDots.innerHTML = "";
+
+      slides.forEach((slide, index) => {
+
+        const card = document.createElement("div");
+
+        card.classList.add("carousel-card");
+
+        const position =
+          (index - currentSlide + slides.length)
+          % slides.length;
+
+        if (position === 0) {
+          card.classList.add("center");
+        } else if (position === 1) {
+          card.classList.add("right");
+        } else {
+          card.classList.add("left");
+        }
+
+        card.setAttribute(
+          "aria-hidden",
+          String(position !== 0)
+        );
+
+        if (slide.image) {
+
+          const image = document.createElement("img");
+
+          image.src = slide.image;
+          image.alt = slide.title;
+
+          card.appendChild(image);
+
+        } else {
+
+          card.innerHTML = `
+
+            <div class="placeholder">
+
+              <svg
+                class="placeholder-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+
+                <rect
+                  x="3"
+                  y="3"
+                  width="18"
+                  height="18"
+                  rx="3"
+                />
+
+                <circle
+                  cx="8.5"
+                  cy="8.5"
+                  r="1.5"
+                />
+
+                <path d="M21 15l-5-5L5 21" />
+
+              </svg>
+
+              <div class="placeholder-title">
+                ${slide.title}
+              </div>
+
+              <div class="placeholder-description">
+                ${slide.description}
+              </div>
+
+            </div>
+
+          `;
+
+        }
+
+        carouselTrack.appendChild(card);
+
+        /* CREATE NAVIGATION DOT */
+
+        const dot = document.createElement("button");
+
+        dot.type = "button";
+
+        dot.classList.add("carousel-dot");
+
+        dot.setAttribute(
+          "aria-label",
+          `Show ${slide.title}`
+        );
+
+        dot.setAttribute(
+          "aria-pressed",
+          String(index === currentSlide)
+        );
+
+        if (index === currentSlide) {
+          dot.classList.add("active");
+        }
+
+        dot.addEventListener("click", () => {
+
+          currentSlide = index;
+
+          updateCarouselPosition();
+
+        });
+
+        carouselDots.appendChild(dot);
+
+      });
+
+    }
+
+    /* =========================
+       UPDATE CAROUSEL POSITION
+    ========================== */
+
+    function updateCarouselPosition() {
+
+      const cards =
+        carouselTrack.querySelectorAll(".carousel-card");
+
+      const dots =
+        carouselDots.querySelectorAll(".carousel-dot");
+
+      cards.forEach((card, index) => {
+
+        card.classList.remove(
+          "left",
+          "center",
+          "right"
+        );
+
+        const position =
+          (index - currentSlide + cards.length)
+          % cards.length;
+
+        if (position === 0) {
+          card.classList.add("center");
+        } else if (position === 1) {
+          card.classList.add("right");
+        } else {
+          card.classList.add("left");
+        }
+
+        card.setAttribute(
+          "aria-hidden",
+          String(position !== 0)
+        );
+
+      });
+
+      dots.forEach((dot, index) => {
+
+        dot.classList.toggle(
+          "active",
+          index === currentSlide
+        );
+
+        dot.setAttribute(
+          "aria-pressed",
+          String(index === currentSlide)
+        );
+
+      });
+
+    }
+
+    /* =========================
+       CAROUSEL NAVIGATION
+    ========================== */
+
+    function moveCarousel(direction) {
+
+      const slideCount =
+        memberships[selectedMembership].slides.length;
+
+      currentSlide =
+        (currentSlide + direction + slideCount)
+        % slideCount;
+
+      updateCarouselPosition();
+
+    }
+
+    document
+      .getElementById("previousSlide")
+      .addEventListener("click", () => {
+
+        moveCarousel(-1);
+
+      });
+
+    document
+      .getElementById("nextSlide")
+      .addEventListener("click", () => {
+
+        moveCarousel(1);
+
+      });
+
+    /* =========================
+       MOBILE SWIPE SUPPORT
+    ========================== */
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    carousel.addEventListener(
+
+      "touchstart",
+
+      (event) => {
+
+        touchStartX =
+          event.changedTouches[0].screenX;
+
+        touchStartY =
+          event.changedTouches[0].screenY;
+
+      },
+
+      { passive: true }
+
+    );
+
+    carousel.addEventListener(
+
+      "touchend",
+
+      (event) => {
+
+        const differenceX =
+          touchStartX -
+          event.changedTouches[0].screenX;
+
+        const differenceY =
+          touchStartY -
+          event.changedTouches[0].screenY;
+
+        if (
+          Math.abs(differenceX) < 45 ||
+          Math.abs(differenceX) < Math.abs(differenceY)
+        ) {
+          return;
+        }
+
+        if (differenceX > 0) {
+          moveCarousel(1);
+        } else {
+          moveCarousel(-1);
+        }
+
+      },
+
+      { passive: true }
+
+    );
+
+    /* =========================
+       UPDATE MEMBERSHIP PRICES
+    ========================== */
+
+    function updatePricing() {
+
+      const membership =
+        memberships[selectedMembership];
+
+      const hasAnnualPrice =
+        membership.annual !== null;
+
+      const hasMonthlyPrice =
+        membership.monthly !== null;
+
+      annualPrice.textContent =
+        hasAnnualPrice
+          ? `$${membership.annual.toFixed(2)}`
+          : "TBD";
+
+      monthlyPrice.textContent =
+        hasMonthlyPrice
+          ? `$${membership.monthly.toFixed(2)}`
+          : "TBD";
+
+      annualDescription.textContent =
+        hasAnnualPrice
+          ? `$${membership.annual.toFixed(2)} / month, billed at $${(membership.annual * 12).toFixed(2)} / year`
+          : "Annual pricing coming soon";
+
+      bestValue.style.display =
+        hasAnnualPrice &&
+        hasMonthlyPrice &&
+        membership.annual < membership.monthly
+          ? "inline-block"
+          : "none";
+
+      updateBillingSelection();
+
+    }
+
+    /* =========================
+       MEMBERSHIP TAB SELECTION
+    ========================== */
+
+    tabs.forEach((tab) => {
+
+      tab.addEventListener("click", () => {
+
+        selectedMembership =
+          tab.dataset.membership;
+
+        currentSlide = 0;
+
+        tabs.forEach((item) => {
+
+          const isActive =
+            item.dataset.membership === selectedMembership;
+
+          item.classList.toggle(
+            "active",
+            isActive
+          );
+
+          item.setAttribute(
+            "aria-pressed",
+            String(isActive)
+          );
+
+        });
+
+        statusMessage.textContent = "";
+
+        renderCarousel();
+
+        updatePricing();
+
+      });
+
+    });
+
+    /* =========================
+       BILLING SELECTION
+    ========================== */
+
+    const billingInputs =
+      document.querySelectorAll(
+        'input[name="billing"]'
+      );
+
+    billingInputs.forEach((input) => {
+
+      input.addEventListener("change", () => {
+
+        selectedBilling = input.value;
+
+        statusMessage.textContent = "";
+
+        updateBillingSelection();
+
+      });
+
+    });
+
+    function updateBillingSelection() {
+
+      document
+        .getElementById("annualOption")
+        .classList.toggle(
+          "selected",
+          selectedBilling === "annual"
+        );
+
+      document
+        .getElementById("monthlyOption")
+        .classList.toggle(
+          "selected",
+          selectedBilling === "monthly"
+        );
+
+      const membership =
+        memberships[selectedMembership];
+
+      startMembership.disabled =
+        membership[selectedBilling] === null;
+
+    }
+
+    /* =========================
+       START MEMBERSHIP
+
+       PAYMENT INTEGRATION
+       WILL BE ADDED LATER
+    ========================== */
+
+    startMembership.addEventListener(
+
+      "click",
+
+      () => {
+
+        const membership =
+          memberships[selectedMembership];
+
+        const price =
+          membership[selectedBilling];
+
+        if (price === null) {
+          return;
+        }
+
+        const selection = {
+
+          membership: selectedMembership,
+
+          membershipName: membership.name,
+
+          billing: selectedBilling,
+
+          monthlyPrice: price,
+
+          billingTotal:
+            selectedBilling === "annual"
+              ? Number((price * 12).toFixed(2))
+              : price,
+
+          currency: "USD"
+
+        };
+
+        /*
+          Temporary selection for development.
+
+          This does not activate a subscription,
+          process a payment, or grant access.
+        */
+
+        try {
+
+          sessionStorage.setItem(
+            "outliersMembershipSelection",
+            JSON.stringify(selection)
+          );
+
+        } catch (error) {
+
+          console.error(
+            "Unable to save membership selection:",
+            error
+          );
+
+          statusMessage.textContent =
+            "Unable to save your selection. Please try again.";
+
+          return;
+
+        }
+
+        statusMessage.textContent =
+          "Membership selected! Payment integration coming soon. No payment has been collected.";
+
+        console.log(
+          "Selected membership:",
+          selection
+        );
+
+        /*
+          FUTURE PAYMENT INTEGRATION:
+
+          1. Verify the Supabase user session.
+          2. Open the appropriate checkout.
+          3. Verify the subscription server-side.
+          4. Save the verified membership.
+          5. Continue to the welcome page.
+        */
+
+      }
+
+    );
+
+    /* =========================
+       INITIALIZE PAGE
+    ========================== */
+
+    renderCarousel();
+
+    updatePricing();
+
+  </script>
+
+</body>
+
+</html>
