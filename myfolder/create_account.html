@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
 
-  <title>Online Coaching</title>
+  <title>Create Account | Outliers Training Club</title>
 
   <meta
     name="viewport"
@@ -11,406 +11,775 @@
   />
 
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Roboto&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Knewave&family=Roboto:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
   <style>
-    body {
-      margin: 0;
-      font-family: "Roboto", sans-serif;
-      background-color: #fcfbf4;
+    :root {
+      --background: #F8F3EB;
+      --black: #151410;
+      --muted: #DED9D1;
     }
 
-    .image-wrapper {
-      position: relative;
-      width: 100vw;
-      height: 100vh;
-      overflow: hidden;
-    }
-
-    .image-wrapper::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-color: rgba(0, 0, 0, 0.5);
-      z-index: 1;
-    }
-
-    .profile-photo {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100%;
-      object-fit: cover;
-      z-index: 0;
-    }
-
-    .content {
-      position: relative;
-      z-index: 2;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 0 20px;
+    * {
       box-sizing: border-box;
     }
 
-    .name-overlay {
-      font-family: "Playfair Display", serif;
-      font-size: 48px;
-      color: #ffffff;
-      text-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
-      letter-spacing: 2px;
-      margin-bottom: 16px;
-    }
-
-    .subheading {
+    body {
+      margin: 0;
+      background-color: var(--background);
+      color: var(--black);
       font-family: "Roboto", sans-serif;
-      font-size: 20px;
-      color: #ffffff;
-      letter-spacing: 1.5px;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
-      font-weight: 400;
-      margin-bottom: 40px;
     }
 
-    .button-container {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      align-items: center;
-      width: 100%;
-      max-width: 400px;
+    button,
+    input {
+      font-family: inherit;
     }
 
-    .header-button {
-      background-color: #ffffff;
-      color: #000000;
-      border: 2px solid #ffffff;
-      font-size: 20px;
-      padding: 12px 32px;
-      border-radius: 999px;
-      width: 100%;
+    button {
       cursor: pointer;
-      text-align: center;
-      transition:
-        background-color 0.3s ease,
-        color 0.3s ease,
-        transform 0.2s ease;
-      font-weight: 500;
-      letter-spacing: 1px;
-    }
-
-    .header-button:hover {
-      background-color: #121212;
-      border-color: #121212;
-      color: #ffffff;
-      transform: scale(1.03);
     }
 
     a {
-      text-decoration: none;
+      color: inherit;
+    }
+
+    /* =========================
+       PAGE LAYOUT
+    ========================== */
+
+    .page {
       width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: 32px 28px 36px;
+
+      display: flex;
+      flex-direction: column;
     }
 
-    .login-box {
-      background-color: transparent;
-      border-radius: 15px;
-      padding: 20px 25px;
-      margin-bottom: 12px;
-      border: 1.5px solid rgba(255, 255, 255, 0.7);
-      width: 100%;
-      max-width: 400px;
-      box-sizing: border-box;
-      display: none;
-      color: #ffffff;
-    }
+    /* =========================
+       BACK ARROW & PROGRESS
+    ========================== */
 
-    .login-box input {
-      background-color: rgba(255, 255, 255, 0.15);
-      border: none;
-      color: #ffffff;
-      width: 100%;
-      font-size: 16px;
-      padding: 10px;
-      margin-bottom: 15px;
-      border-radius: 8px;
-      box-sizing: border-box;
-    }
-
-    .login-box input::placeholder {
-      color: rgba(255, 255, 255, 0.7);
-    }
-
-    .login-box input:focus {
-      background-color: rgba(255, 255, 255, 0.3);
-      outline: none;
-    }
-
-    .password-row {
+    .navigation {
+      position: relative;
       display: flex;
       align-items: center;
-      gap: 10px;
-      width: 100%;
-      margin-bottom: 15px;
+      justify-content: center;
+      min-height: 32px;
+      margin-bottom: 24px;
     }
 
-    .password-row input {
-      margin-bottom: 0;
-      flex: 1 1 100%;
-      min-width: 0;
-    }
-
-    .toggle-visibility {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      background: rgba(255, 255, 255, 0.08);
-      display: inline-flex;
+    .back-button {
+      position: absolute;
+      left: 0;
+      display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      padding: 0;
-      user-select: none;
-      transition:
-        background-color 0.2s ease,
-        border-color 0.2s ease,
-        transform 0.15s ease;
-      flex: 0 0 26px;
+      width: 32px;
+      height: 32px;
+      text-decoration: none;
     }
 
-    .toggle-visibility:hover {
-      background: rgba(255, 255, 255, 0.14);
-      border-color: rgba(255, 255, 255, 0.65);
-      transform: translateY(-1px);
+    .back-button svg {
+      width: 24px;
+      height: 24px;
     }
 
-    .toggle-visibility:active {
-      transform: translateY(0);
+    .progress-bar {
+      display: flex;
+      gap: 5px;
+      width: 60%;
     }
 
-    .toggle-visibility svg {
-      width: 13px;
-      height: 13px;
-      display: block;
-    }
-
-    .toggle-visibility svg path,
-    .toggle-visibility svg circle {
-      stroke: rgba(255, 255, 255, 0.85);
-    }
-
-    .toggle-visibility.is-on svg path,
-    .toggle-visibility.is-on svg circle {
-      stroke: #ffffff;
-    }
-
-    .login-box button {
-      background-color: #121212;
-      border: none;
-      color: #ffffff;
-      padding: 12px;
-      font-size: 18px;
-      font-weight: 600;
+    .progress-step {
+      height: 8px;
+      flex: 1;
       border-radius: 999px;
-      cursor: pointer;
-      transition: background-color 0.3s ease;
+      background-color: var(--muted);
+    }
+
+    .progress-step.active {
+      background-color: var(--black);
+    }
+
+    /* =========================
+       OUTLIERS BRANDING
+    ========================== */
+
+    .branding {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .outliers-logo {
+      display: block;
+      width: 56%;
+      max-width: 220px;
+      height: auto;
+    }
+
+    .club-name {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 5px;
+      margin-top: 5px;
+    }
+
+    /* =========================
+       PAGE TITLE
+    ========================== */
+
+    .page-title {
+      font-family: "Knewave", cursive;
+      font-size: clamp(29px, 8vw, 38px);
+      font-weight: 400;
+      line-height: 1.15;
+      text-align: center;
+      text-transform: uppercase;
+      margin: 26px 0 0;
+    }
+
+    /* =========================
+       ACCOUNT FORM
+    ========================== */
+
+    .account-section {
+      margin-top: auto;
+      padding-top: 48px;
       width: 100%;
     }
 
-    .login-box button:hover {
-      background-color: #0a0a0a;
+    .account-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .login-box button:disabled {
-      opacity: 0.7;
+    .input-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      min-height: 53px;
+      padding: 0 20px;
+      border: 1.3px solid var(--black);
+      border-radius: 999px;
+      background-color: transparent;
+    }
+
+    .input-icon {
+      width: 23px;
+      height: 23px;
+      flex-shrink: 0;
+      stroke: var(--black);
+    }
+
+    .input-wrapper input {
+      width: 100%;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--black);
+      font-size: 16px;
+      padding: 14px 0;
+    }
+
+    .input-wrapper input::placeholder {
+      color: #66635E;
+      opacity: 1;
+    }
+
+    .input-wrapper:focus-within {
+      box-shadow: 0 0 0 1px var(--black);
+    }
+
+    /* =========================
+       PASSWORD VISIBILITY
+    ========================== */
+
+    .toggle-password {
+      border: none;
+      background: transparent;
+      color: var(--black);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .toggle-password svg {
+      width: 23px;
+      height: 23px;
+    }
+
+    /* =========================
+       CREATE ACCOUNT BUTTON
+    ========================== */
+
+    .primary-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+
+      width: 100%;
+      min-height: 57px;
+      padding: 14px 20px;
+      margin-top: 12px;
+
+      background-color: var(--black);
+      color: var(--background);
+      border: 1px solid var(--black);
+      border-radius: 999px;
+
+      font-size: 18px;
+      font-weight: 700;
+      transition: opacity 0.2s ease;
+    }
+
+    .primary-button:hover {
+      opacity: 0.85;
+    }
+
+    .primary-button:disabled {
+      opacity: 0.5;
       cursor: not-allowed;
     }
 
-    .desktop-photo {
-      display: block;
+    .primary-button svg {
+      width: 23px;
+      height: 23px;
     }
 
-    .mobile-photo {
+    /* =========================
+       OR DIVIDER
+    ========================== */
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin: 20px 3px;
+      font-size: 16px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: #827E77;
+    }
+
+    /* =========================
+       SOCIAL SIGNUP
+    ========================== */
+
+    .social-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .social-button {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      width: 100%;
+      min-height: 53px;
+      padding: 12px 40px;
+
+      border: 1.3px solid var(--black);
+      border-radius: 999px;
+      background-color: transparent;
+      color: var(--black);
+
+      font-size: 16px;
+      font-weight: 700;
+      transition: background-color 0.2s ease;
+    }
+
+    .social-button:hover {
+      background-color: #EDE7DD;
+    }
+
+    .social-button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .social-icon {
+      position: absolute;
+      left: 25px;
+      width: 23px;
+      height: 23px;
+      fill: currentColor;
+    }
+
+    /* =========================
+       LOGIN LINK
+    ========================== */
+
+    .login-link {
+      text-align: center;
+      font-size: 15px;
+      margin-top: 26px;
+      line-height: 1.5;
+    }
+
+    .login-link a {
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* =========================
+       STATUS MESSAGES
+    ========================== */
+
+    .status-message {
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: center;
+      margin: 12px 0 0;
+    }
+
+    .status-message:empty {
       display: none;
     }
 
-    @media (max-width: 768px) {
-      .desktop-photo {
-        display: none;
+    .status-message.error {
+      color: #A52A2A;
+    }
+
+    /* =========================
+       ACCESSIBILITY
+    ========================== */
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--black);
+      outline-offset: 4px;
+    }
+
+    /* =========================
+       SMALL SCREENS
+    ========================== */
+
+    @media (max-width: 380px) {
+      .page {
+        padding: 24px 22px 28px;
       }
 
-      .mobile-photo {
-        display: block;
+      .account-section {
+        padding-top: 30px;
       }
 
-      .name-overlay {
-        font-size: 32px;
+      .club-name {
+        letter-spacing: 4px;
       }
 
-      .subheading {
-        font-size: 16px;
-        margin-bottom: 32px;
+      .social-button {
+        font-size: 15px;
       }
 
-      .header-button {
-        font-size: 16px;
-        padding: 10px 20px;
+      .social-icon {
+        left: 20px;
       }
+    }
 
-      .button-container {
-        gap: 10px;
+    @media (min-width: 769px) {
+      .page {
+        padding-top: 40px;
+        padding-bottom: 40px;
+        min-height: min(900px, 100dvh);
       }
     }
   </style>
 </head>
 
 <body>
-  <div class="image-wrapper">
-    <img
-      src="/myfolder/photos/otccover.png"
-      alt="Main background"
-      class="profile-photo desktop-photo"
-    />
 
-    <img
-      src="/myfolder/photos/otccover.png"
-      alt="Mobile background"
-      class="profile-photo mobile-photo"
-    />
+  <main class="page">
 
-    <div class="content">
-      <div class="name-overlay">
-        OUTLIERS TRAINING CLUB
-      </div>
+    <!-- BACK ARROW & PROGRESS -->
 
-      <div class="subheading">
-        ONLINE COACHING
-      </div>
+    <nav class="navigation">
 
-      <div class="button-container">
-        <div
-          id="loginBox"
-          class="login-box"
+      <a
+        href="/myfolder/index.html"
+        class="back-button"
+        aria-label="Go back"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
         >
-          <input
-            type="text"
-            id="displayName"
-            placeholder="Display Name"
-            maxlength="30"
-            autocomplete="nickname"
-            required
-          />
+          <path d="M15 4l-8 8 8 8" />
+        </svg>
+      </a>
+
+      <div
+        class="progress-bar"
+        role="progressbar"
+        aria-label="Account setup"
+        aria-valuemin="0"
+        aria-valuemax="5"
+        aria-valuenow="1"
+      >
+        <div class="progress-step active"></div>
+        <div class="progress-step"></div>
+        <div class="progress-step"></div>
+        <div class="progress-step"></div>
+        <div class="progress-step"></div>
+      </div>
+
+    </nav>
+
+    <!-- OUTLIERS LOGO -->
+
+    <div class="branding">
+
+      <img
+        src="/myfolder/photos/outliers-logo.png"
+        alt="Outliers"
+        class="outliers-logo"
+      />
+
+      <div class="club-name">
+        TRAINING CLUB
+      </div>
+
+    </div>
+
+    <!-- PAGE TITLE -->
+
+    <h1 class="page-title">
+      Create<br />
+      Your Account
+    </h1>
+
+    <!-- ACCOUNT CREATION -->
+
+    <section class="account-section">
+
+      <form
+        id="accountForm"
+        class="account-form"
+      >
+
+        <!-- EMAIL -->
+
+        <div class="input-wrapper">
+
+          <svg
+            class="input-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect
+              x="2"
+              y="4"
+              width="20"
+              height="16"
+              rx="2"
+            />
+            <path d="M2 6l10 7L22 6" />
+          </svg>
 
           <input
             type="email"
             id="email"
             placeholder="Email"
+            aria-label="Email"
             autocomplete="email"
+            autocapitalize="none"
             required
           />
 
-          <div class="password-row">
-            <input
-              type="password"
-              id="password"
-              placeholder="Password"
-              autocomplete="new-password"
-              required
-            />
-
-            <button
-              id="togglePassword"
-              class="toggle-visibility"
-              type="button"
-              aria-label="Show password"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M2.5 12s3.5-7 9.5-7 9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="2.8"
-                  stroke-width="1.8"
-                />
-              </svg>
-            </button>
-          </div>
-
-          <button
-            id="loginSubmit"
-            type="button"
-          >
-            Create
-          </button>
         </div>
 
+        <!-- PASSWORD -->
+
+        <div class="input-wrapper">
+
+          <svg
+            class="input-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect
+              x="4"
+              y="10"
+              width="16"
+              height="12"
+              rx="2"
+            />
+            <path d="M7 10V6a5 5 0 0110 0v4" />
+          </svg>
+
+          <input
+            type="password"
+            id="password"
+            placeholder="Password"
+            aria-label="Password"
+            autocomplete="new-password"
+            minlength="8"
+            required
+          />
+
+          <button
+            id="togglePassword"
+            class="toggle-password"
+            type="button"
+            aria-label="Show password"
+            aria-pressed="false"
+          >
+
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"
+              />
+
+              <circle
+                cx="12"
+                cy="12"
+                r="3"
+              />
+
+              <path
+                id="eyeSlash"
+                d="M3 3l18 18"
+                style="display: none;"
+              />
+
+            </svg>
+
+          </button>
+
+        </div>
+
+        <!-- CREATE ACCOUNT -->
+
         <button
-          id="signInBtn"
-          class="header-button"
+          id="createAccountBtn"
+          class="primary-button"
+          type="submit"
+        >
+
+          <span id="createButtonText">
+            Create Account
+          </span>
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 12h17M13 5l7 7-7 7" />
+          </svg>
+
+        </button>
+
+      </form>
+
+      <!-- DIVIDER -->
+
+      <div class="divider">
+        or
+      </div>
+
+      <!-- SOCIAL SIGNUP -->
+
+      <div class="social-buttons">
+
+        <!-- APPLE -->
+
+        <button
+          id="appleBtn"
+          class="social-button"
           type="button"
         >
-          Create Account
+
+          <svg
+            class="social-icon"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path d="M17.05 12.54c.03 3.04 2.67 4.05 2.7 4.06-.02.07-.42 1.45-1.39 2.88-.84 1.23-1.71 2.45-3.08 2.48-1.35.02-1.78-.8-3.32-.8-1.54 0-2.02.78-3.3.82-1.33.05-2.34-1.33-3.18-2.55-1.73-2.5-3.05-7.07-1.27-10.16.88-1.53 2.45-2.5 4.15-2.53 1.3-.02 2.52.87 3.32.87.8 0 2.3-1.08 3.88-.92.66.03 2.51.27 3.7 2.02-.1.06-2.22 1.29-2.21 3.83ZM14.56 5.03c.7-.85 1.17-2.03 1.04-3.2-1.01.04-2.23.67-2.95 1.52-.65.75-1.22 1.95-1.07 3.1 1.13.09 2.28-.57 2.98-1.42Z" />
+          </svg>
+
+          Continue with Apple
+
         </button>
+
+        <!-- GOOGLE -->
+
+        <button
+          id="googleBtn"
+          class="social-button"
+          type="button"
+        >
+
+          <svg
+            class="social-icon"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path d="M21.35 12.2c0-.71-.06-1.39-.18-2.05H12v3.88h5.24a4.48 4.48 0 01-1.94 2.94v2.45h3.14c1.83-1.69 2.91-4.17 2.91-7.22ZM12 22c2.62 0 4.82-.87 6.43-2.58l-3.14-2.45c-.87.58-1.99.93-3.29.93-2.53 0-4.67-1.71-5.44-4.01H3.32v2.52A9.99 9.99 0 0012 22ZM6.56 13.89a6.02 6.02 0 010-3.78V7.59H3.32a10 10 0 000 8.82l3.24-2.52ZM12 6.1c1.42 0 2.69.49 3.69 1.45l2.77-2.77C16.81 3.24 14.62 2 12 2a9.99 9.99 0 00-8.68 5.59l3.24 2.52C7.33 7.81 9.47 6.1 12 6.1Z" />
+          </svg>
+
+          Continue with Google
+
+        </button>
+
       </div>
-    </div>
-  </div>
+
+      <!-- STATUS MESSAGE -->
+
+      <p
+        id="statusMessage"
+        class="status-message"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+      <!-- EXISTING ACCOUNT -->
+
+      <div class="login-link">
+        Already have an account?
+        <a href="/myfolder/index.html">
+          Log In
+        </a>
+      </div>
+
+    </section>
+
+  </main>
 
   <!-- SUPABASE + SHARED AUTH -->
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <script src="/myfolder/js/auth.js?v=10"></script>
 
   <script>
-    const signInBtn =
-      document.getElementById(
-        "signInBtn"
-      );
 
-    const loginBox =
-      document.getElementById(
-        "loginBox"
-      );
+    /* =========================
+       PAGE ROUTES
+    ========================== */
 
-    const loginSubmit =
-      document.getElementById(
-        "loginSubmit"
-      );
+    const nextPage = "/myfolder/template.html";
 
-    const displayNameInput =
-      document.getElementById(
-        "displayName"
-      );
+    /* =========================
+       ELEMENTS
+    ========================== */
+
+    const accountForm =
+      document.getElementById("accountForm");
 
     const emailInput =
-      document.getElementById(
-        "email"
-      );
+      document.getElementById("email");
 
     const passwordInput =
-      document.getElementById(
-        "password"
-      );
+      document.getElementById("password");
 
     const togglePassword =
-      document.getElementById(
-        "togglePassword"
+      document.getElementById("togglePassword");
+
+    const eyeSlash =
+      document.getElementById("eyeSlash");
+
+    const createAccountBtn =
+      document.getElementById("createAccountBtn");
+
+    const createButtonText =
+      document.getElementById("createButtonText");
+
+    const appleBtn =
+      document.getElementById("appleBtn");
+
+    const googleBtn =
+      document.getElementById("googleBtn");
+
+    const statusMessage =
+      document.getElementById("statusMessage");
+
+    /* =========================
+       SUPABASE CLIENT
+    ========================== */
+
+    function getSupabase() {
+      if (!window.auth?.supabase) {
+        throw new Error(
+          "Authentication is not configured on this page."
+        );
+      }
+
+      return window.auth.supabase;
+    }
+
+    /* =========================
+       STATUS MESSAGES
+    ========================== */
+
+    function showMessage(message, isError = false) {
+
+      statusMessage.textContent = message;
+
+      statusMessage.classList.toggle(
+        "error",
+        isError
       );
+    }
+
+    function setLoading(isLoading) {
+
+      createAccountBtn.disabled = isLoading;
+      appleBtn.disabled = isLoading;
+      googleBtn.disabled = isLoading;
+
+      createButtonText.textContent = isLoading
+        ? "Please wait..."
+        : "Create Account";
+    }
 
     /* =========================
        REDIRECT LOGGED-IN USERS
@@ -419,7 +788,7 @@
     (async () => {
       try {
         await window.auth.redirectIfAuthed(
-          "/myfolder/template.html"
+          nextPage
         );
       } catch (error) {
         console.error(
@@ -430,38 +799,23 @@
     })();
 
     /* =========================
-       SHOW / HIDE FORM
-    ========================== */
-
-    signInBtn.addEventListener(
-      "click",
-      () => {
-        loginBox.style.display =
-          loginBox.style.display === "block"
-            ? "none"
-            : "block";
-      }
-    );
-
-    /* =========================
        PASSWORD VISIBILITY
     ========================== */
 
     togglePassword.addEventListener(
       "click",
       () => {
+
         const isHidden =
           passwordInput.type === "password";
 
-        passwordInput.type =
-          isHidden
-            ? "text"
-            : "password";
+        passwordInput.type = isHidden
+          ? "text"
+          : "password";
 
-        togglePassword.classList.toggle(
-          "is-on",
-          isHidden
-        );
+        eyeSlash.style.display = isHidden
+          ? "block"
+          : "none";
 
         togglePassword.setAttribute(
           "aria-label",
@@ -469,87 +823,65 @@
             ? "Hide password"
             : "Show password"
         );
+
+        togglePassword.setAttribute(
+          "aria-pressed",
+          String(isHidden)
+        );
       }
     );
 
     /* =========================
-       ERROR MESSAGE
+       EMAIL ACCOUNT CREATION
     ========================== */
 
-    function showAuthError(error) {
-      const message =
-        error?.message ||
-        error?.error_description ||
-        "Something went wrong. Please try again.";
+    accountForm.addEventListener(
+      "submit",
+      async (event) => {
 
-      alert(message);
-    }
-
-    /* =========================
-       CREATE ACCOUNT
-    ========================== */
-
-    loginSubmit.addEventListener(
-      "click",
-      async event => {
         event.preventDefault();
 
-        const displayName =
-          displayNameInput.value.trim();
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
 
-        const email =
-          emailInput.value.trim();
+        showMessage("");
 
-        const password =
-          passwordInput.value;
-
-        if (
-          !displayName ||
-          !email ||
-          !password
-        ) {
-          alert(
-            "Please enter a display name, email, and password."
+        if (!email || !password) {
+          showMessage(
+            "Please enter your email and password.",
+            true
           );
-
           return;
         }
 
-        if (displayName.length < 2) {
-          alert(
-            "Your display name must be at least 2 characters."
+        if (password.length < 8) {
+          showMessage(
+            "Your password must be at least 8 characters.",
+            true
           );
-
           return;
         }
 
-        loginSubmit.disabled = true;
-
-        const originalText =
-          loginSubmit.textContent;
-
-        loginSubmit.textContent =
-          "Creating...";
+        setLoading(true);
 
         try {
-          if (
-            !window.auth ||
-            !window.auth.supabase
-          ) {
-            throw new Error(
-              "Authentication is not configured on this page."
-            );
-          }
+
+          const supabase = getSupabase();
 
           const { data, error } =
-            await window.auth.supabase.auth.signUp({
+            await supabase.auth.signUp({
+
               email,
               password,
+
               options: {
-                data: {
-                  display_name: displayName
-                }
+                emailRedirectTo:
+                  new URL(
+                    nextPage,
+                    window.location.origin
+                  ).href
               }
+
             });
 
           if (error) {
@@ -557,34 +889,112 @@
           }
 
           if (data?.session) {
-            window.location.href =
-              "/myfolder/template.html";
 
+            window.location.href = nextPage;
             return;
+
           }
 
-          alert(
-            "Account created! Please check your email to confirm, then sign in."
+          showMessage(
+            "Please check your email for a confirmation link to continue."
           );
 
-          loginBox.style.display =
-            "none";
+          accountForm.reset();
 
-          displayNameInput.value = "";
-          emailInput.value = "";
-          passwordInput.value = "";
+          passwordInput.type = "password";
+          eyeSlash.style.display = "none";
+
+          togglePassword.setAttribute(
+            "aria-label",
+            "Show password"
+          );
+
+          togglePassword.setAttribute(
+            "aria-pressed",
+            "false"
+          );
 
         } catch (error) {
-          showAuthError(error);
+
+          showMessage(
+            error.message ||
+            "Unable to create your account. Please try again.",
+            true
+          );
 
         } finally {
-          loginSubmit.disabled = false;
 
-          loginSubmit.textContent =
-            originalText;
+          setLoading(false);
+
         }
+
       }
     );
+
+    /* =========================
+       SOCIAL AUTHENTICATION
+    ========================== */
+
+    async function socialSignUp(provider) {
+
+      showMessage("");
+      setLoading(true);
+
+      try {
+
+        const supabase = getSupabase();
+
+        const { error } =
+          await supabase.auth.signInWithOAuth({
+
+            provider,
+
+            options: {
+              redirectTo:
+                new URL(
+                  nextPage,
+                  window.location.origin
+                ).href
+            }
+
+          });
+
+        if (error) {
+          throw error;
+        }
+
+      } catch (error) {
+
+        showMessage(
+          error.message ||
+          "Unable to connect. Please try again.",
+          true
+        );
+
+        setLoading(false);
+
+      }
+    }
+
+    /* =========================
+       APPLE SIGNUP
+    ========================== */
+
+    appleBtn.addEventListener(
+      "click",
+      () => socialSignUp("apple")
+    );
+
+    /* =========================
+       GOOGLE SIGNUP
+    ========================== */
+
+    googleBtn.addEventListener(
+      "click",
+      () => socialSignUp("google")
+    );
+
   </script>
+
 </body>
 </html>
