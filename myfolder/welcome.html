@@ -1,0 +1,735 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+
+  <title>Welcome to the Club | Outliers Training Club</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+
+    :root {
+      --background: #F8F3EB;
+      --black: #151410;
+      --muted: #DED9D1;
+      --soft: #E8DFD0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--background);
+      color: var(--black);
+      font-family: "Roboto", Arial, sans-serif;
+    }
+
+    button,
+    a {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* =========================
+       PAGE LAYOUT
+    ========================== */
+
+    .page {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: 32px 22px;
+
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =========================
+       OUTLIERS LOGO
+    ========================== */
+
+    .branding {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .branding img {
+      width: 65px;
+      height: 65px;
+      object-fit: contain;
+    }
+
+    /* =========================
+       PAGE TITLE
+    ========================== */
+
+    .page-title {
+      font-family: inherit;
+      font-size: clamp(22px, 6vw, 28px);
+      font-weight: 500;
+      letter-spacing: 0.4167em;
+      line-height: 1.5;
+      text-align: center;
+      text-transform: uppercase;
+      margin: 12px 0 16px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 17px;
+      line-height: 1.45;
+      margin: 0 0 26px;
+    }
+
+    /* =========================
+       SETUP PROGRESS BAR
+    ========================== */
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .progress-label strong {
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 15px;
+
+      border-radius: 999px;
+      background-color: var(--muted);
+
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 20%;
+
+      background-color: var(--black);
+      border-radius: 999px;
+
+      transition: width 0.25s ease;
+    }
+
+    /* =========================
+       SETUP CHECKLIST
+    ========================== */
+
+    .checklist {
+      display: grid;
+      gap: 9px;
+      margin: 24px 0;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+
+      width: 100%;
+      min-height: 65px;
+      padding: 12px 16px;
+
+      border: 1px solid var(--black);
+      border-radius: 999px;
+
+      text-align: left;
+      background-color: transparent;
+    }
+
+    .step:disabled {
+      cursor: default;
+      opacity: 1;
+    }
+
+    .step.current:hover {
+      background-color: var(--soft);
+    }
+
+    /* =========================
+       CHECKLIST ICONS
+    ========================== */
+
+    .step-icon {
+      display: grid;
+      place-items: center;
+
+      width: 38px;
+      height: 38px;
+
+      border-radius: 50%;
+      background-color: var(--soft);
+
+      flex-shrink: 0;
+    }
+
+    .step.done .step-icon {
+      background-color: var(--black);
+      color: var(--background);
+    }
+
+    .step-icon svg {
+      width: 23px;
+      height: 23px;
+    }
+
+    /* =========================
+       CHECKLIST TEXT
+    ========================== */
+
+    .step-copy {
+      border-left: 1px solid #9B958B;
+      padding-left: 15px;
+      min-width: 0;
+    }
+
+    .step-title {
+      display: block;
+
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .step-description {
+      display: block;
+
+      font-size: 13px;
+      line-height: 1.4;
+      color: #494640;
+
+      margin-top: 3px;
+    }
+
+    /* =========================
+       CONTINUE SETUP BUTTON
+    ========================== */
+
+    .primary-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+
+      width: 100%;
+      min-height: 57px;
+      margin-top: 6px;
+      padding: 14px 16px;
+
+      border: none;
+      border-radius: 999px;
+
+      background-color: var(--black);
+      color: var(--background);
+
+      font-size: 18px;
+      font-weight: 700;
+
+      transition: opacity 0.2s ease;
+    }
+
+    .primary-button:hover {
+      opacity: 0.85;
+    }
+
+    .primary-button svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* =========================
+       STATUS MESSAGE
+    ========================== */
+
+    .status {
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .status:empty {
+      display: none;
+    }
+
+    /* =========================
+       FOOTER TAGLINE
+    ========================== */
+
+    .tagline {
+      text-align: center;
+
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      line-height: 1.6;
+
+      margin: 30px 0 0;
+    }
+
+    /* =========================
+       ACCESSIBILITY
+    ========================== */
+
+    button:focus-visible {
+      outline: 2px solid var(--black);
+      outline-offset: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .progress-fill,
+      .primary-button {
+        transition: none;
+      }
+
+    }
+
+    /* =========================
+       SMALL SCREENS
+    ========================== */
+
+    @media (max-width: 360px) {
+
+      .page {
+        padding: 24px 16px;
+      }
+
+      .step {
+        gap: 10px;
+        padding: 10px 12px;
+      }
+
+      .step-copy {
+        padding-left: 10px;
+      }
+
+      .step-title {
+        font-size: 14px;
+      }
+
+      .step-description {
+        font-size: 12px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <main class="page">
+
+    <!-- OUTLIERS LOGO -->
+
+    <header class="branding">
+
+      <img
+        src="/myfolder/photos/outliers-o.png"
+        alt="Outliers"
+      />
+
+    </header>
+
+    <!-- PAGE TITLE -->
+
+    <h1 class="page-title">
+      Welcome<br />
+      to the club.
+    </h1>
+
+    <!-- SUBTITLE -->
+
+    <p class="subtitle">
+      A few steps stand between you<br />
+      and your first workout.
+    </p>
+
+    <!-- SETUP PROGRESS -->
+
+    <section aria-label="Your setup progress">
+
+      <div class="progress-label">
+
+        <strong>Your setup</strong>
+
+        <span id="progressText">
+          1 of 5 complete
+        </span>
+
+      </div>
+
+      <div
+        class="progress-track"
+        id="progressTrack"
+        role="progressbar"
+        aria-label="Setup progress"
+        aria-valuemin="0"
+        aria-valuemax="5"
+        aria-valuenow="1"
+      >
+
+        <div
+          class="progress-fill"
+          id="progressFill"
+        ></div>
+
+      </div>
+
+    </section>
+
+    <!-- SETUP CHECKLIST -->
+
+    <section
+      class="checklist"
+      id="checklist"
+      aria-label="Setup checklist"
+    ></section>
+
+    <!-- CONTINUE SETUP BUTTON -->
+
+    <button
+      class="primary-button"
+      id="continueButton"
+      type="button"
+    >
+
+      Continue setup
+
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+
+        <path d="M3 12h17M13 5l7 7-7 7" />
+
+      </svg>
+
+    </button>
+
+    <!-- STATUS MESSAGE -->
+
+    <p
+      class="status"
+      id="status"
+      role="status"
+    ></p>
+
+    <!-- FOOTER TAGLINE -->
+
+    <footer class="tagline">
+
+      TRAIN OUTSIDE THE AVERAGE
+
+    </footer>
+
+  </main>
+
+  <script>
+
+    /* =========================
+       ONBOARDING CONFIGURATION
+
+       Supabase integration will
+       be added later.
+    ========================== */
+
+    const steps = [
+
+      {
+        title: "Create your account",
+        description: "You're officially an Outlier.",
+        url: "/myfolder/create-account.html"
+      },
+
+      {
+        title: "Tell us about yourself",
+        description: "Your goals, lifestyle and experience.",
+        url: "/myfolder/about-yourself.html"
+      },
+
+      {
+        title: "Build your training plan",
+        description: "Make it yours.",
+        url: "/myfolder/build-training-plan.html"
+      },
+
+      {
+        title: "Review & sign waiver",
+        description: "A little housekeeping.",
+        url: "/myfolder/waiver.html"
+      },
+
+      {
+        title: "Activate your membership",
+        description: "Unlock your training experience.",
+        url: "/myfolder/membership.html"
+      }
+
+    ];
+
+    /* =========================
+       USER PROGRESS
+
+       Temporary development value.
+
+       Change this number to preview
+       different onboarding stages.
+
+       Later, this value will come
+       from Supabase.
+    ========================== */
+
+    const completedSteps = 1;
+
+    /* =========================
+       CHECKLIST SVG ICONS
+    ========================== */
+
+    const icons = {
+
+      done: `
+        <path d="m5 12 4 4L19 6" />
+      `,
+
+      current: `
+        <path d="M4 12h15m-7-7 7 7-7 7" />
+      `,
+
+      locked: `
+        <rect
+          x="5"
+          y="10"
+          width="14"
+          height="11"
+          rx="2"
+        />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+      `
+
+    };
+
+    /* =========================
+       CONTINUE SETUP
+    ========================== */
+
+    function continueSetup() {
+
+      const nextStep = steps[completedSteps];
+
+      if (!nextStep) {
+
+        document.getElementById("status").textContent =
+          "Setup complete!";
+
+        return;
+
+      }
+
+      window.location.href = nextStep.url;
+
+    }
+
+    /* =========================
+       RENDER SETUP PROGRESS
+    ========================== */
+
+    function renderSetup() {
+
+      const totalSteps = steps.length;
+
+      const progressPercentage =
+        (completedSteps / totalSteps) * 100;
+
+      /* UPDATE PROGRESS TEXT */
+
+      document.getElementById("progressText").textContent =
+        `${completedSteps} of ${totalSteps} complete`;
+
+      /* UPDATE PROGRESS BAR */
+
+      document.getElementById("progressFill").style.width =
+        `${progressPercentage}%`;
+
+      document
+        .getElementById("progressTrack")
+        .setAttribute(
+          "aria-valuenow",
+          completedSteps
+        );
+
+      /* CLEAR EXISTING CHECKLIST */
+
+      const checklist =
+        document.getElementById("checklist");
+
+      checklist.replaceChildren();
+
+      /* CREATE CHECKLIST ITEMS */
+
+      steps.forEach((step, index) => {
+
+        let state;
+
+        if (index < completedSteps) {
+
+          state = "done";
+
+        } else if (index === completedSteps) {
+
+          state = "current";
+
+        } else {
+
+          state = "locked";
+
+        }
+
+        /* CREATE STEP BUTTON */
+
+        const button =
+          document.createElement("button");
+
+        button.type = "button";
+
+        button.className = `step ${state}`;
+
+        button.disabled = state !== "current";
+
+        /* ACCESSIBILITY LABEL */
+
+        button.setAttribute(
+
+          "aria-label",
+
+          `${step.title}: ${
+            state === "done"
+              ? "Complete"
+              : state === "current"
+                ? "Next step"
+                : "Locked"
+          }`
+
+        );
+
+        if (state === "current") {
+
+          button.setAttribute(
+            "aria-current",
+            "step"
+          );
+
+        }
+
+        /* STEP CONTENT */
+
+        button.innerHTML = `
+
+          <span class="step-icon">
+
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+
+              ${icons[state]}
+
+            </svg>
+
+          </span>
+
+          <span class="step-copy">
+
+            <span class="step-title">
+
+              ${step.title}
+
+            </span>
+
+            <span class="step-description">
+
+              ${step.description}
+
+            </span>
+
+          </span>
+
+        `;
+
+        /* ENABLE CURRENT STEP */
+
+        if (state === "current") {
+
+          button.addEventListener(
+            "click",
+            continueSetup
+          );
+
+        }
+
+        checklist.appendChild(button);
+
+      });
+
+    }
+
+    /* =========================
+       CONTINUE BUTTON LISTENER
+    ========================== */
+
+    document
+      .getElementById("continueButton")
+      .addEventListener(
+        "click",
+        continueSetup
+      );
+
+    /* =========================
+       INITIALIZE PAGE
+    ========================== */
+
+    renderSetup();
+
+  </script>
+
+</body>
+
+</html>
